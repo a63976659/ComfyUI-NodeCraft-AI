@@ -1,0 +1,527 @@
+/* ═══════════════════════════════════════════════════════════════
+   NodeCraft AI — 任务规划面板
+   规划容器 .nca-planning-panel、标题栏、复杂度标签、步骤列表
+   风险提示、确认分隔线、澄清问题区、按钮区、倒计时进度条、规划中动画
+   Neo-Noir 暗色主题：半透明深色背景 + 蓝色高亮
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── 关键帧 ───────────────────────────────────────────────── */
+@keyframes nca-planning-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nca-planning-dot-pulse {
+    0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1); }
+}
+
+/* ─── 规划面板容器 ─────────────────────────────────────────── */
+.nca-planning-panel {
+    background: var(--nca-bg-secondary);
+    border: 1px solid var(--nca-border);
+    border-radius: 12px;
+    border-left: 3px solid var(--nca-accent, #5b9fff);
+    padding: 16px 20px;
+    margin-top: 12px;
+    box-shadow: var(--nca-shadow-md);
+    color: var(--nca-fg);
+    animation: nca-planning-enter var(--nca-transition-slow, 400ms cubic-bezier(0.16, 1, 0.3, 1)) ease both;
+}
+
+/* ─── 标题栏 ───────────────────────────────────────────────── */
+.nca-planning-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--nca-fg);
+}
+
+.nca-planning-header::before {
+    content: '📋';
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* ─── 复杂度标签 ───────────────────────────────────────────── */
+.nca-planning-complexity {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--nca-bg-primary);
+    letter-spacing: 0.3px;
+}
+
+.nca-planning-complexity.simple {
+    background: var(--nca-green);
+}
+
+.nca-planning-complexity.moderate {
+    background: var(--nca-warning);
+}
+
+.nca-planning-complexity.complex {
+    background: var(--nca-error);
+}
+
+/* ─── 步骤列表 ─────────────────────────────────────────────── */
+.nca-planning-steps {
+    list-style: none;
+    counter-reset: nca-planning-step;
+    margin: 14px 0 0;
+    padding: 0;
+}
+
+.nca-planning-steps li {
+    counter-increment: nca-planning-step;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--nca-fg);
+}
+
+.nca-planning-steps li:last-child { margin-bottom: 0; }
+
+.nca-planning-steps li::before {
+    content: counter(nca-planning-step);
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--nca-accent, #5b9fff);
+    color: var(--nca-bg-primary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+/* ─── 风险提示 ─────────────────────────────────────────────── */
+.nca-planning-risks {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--nca-warning);
+    border-radius: 0 6px 6px 0;
+    background: var(--nca-warning-bg);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--nca-warning);
+}
+
+.nca-planning-risks::before {
+    content: '⚠';
+    margin-right: 6px;
+}
+
+/* ─── 分隔线（带文字：需要你的确认）───────────────────────── */
+.nca-planning-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 14px;
+    font-size: 12px;
+    color: var(--nca-fg-dim);
+    white-space: nowrap;
+}
+
+.nca-planning-divider::before,
+.nca-planning-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--nca-border-hover);
+}
+
+/* ─── 问题区域 ─────────────────────────────────────────────── */
+.nca-planning-questions {
+    margin-top: 4px;
+}
+
+.nca-planning-question {
+    border-left: 3px solid var(--nca-warning);
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--nca-hover-overlay);
+    border-radius: 0 6px 6px 0;
+}
+
+.nca-planning-question:last-child { margin-bottom: 0; }
+
+.nca-planning-question-text {
+    font-size: 14px;
+    color: var(--nca-fg);
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.nca-planning-question-text::before {
+    content: '❓';
+    margin-right: 6px;
+}
+
+/* ─── 选项（自定义单选按钮）─────────────────────────────────── */
+.nca-planning-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 2;
+    color: var(--nca-fg);
+    cursor: pointer;
+    transition: background var(--nca-transition-fast, 150ms ease);
+}
+
+.nca-planning-option:hover {
+    background: var(--nca-accent-dim);
+}
+
+/* 隐藏原生 radio */
+.nca-planning-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* 自定义圆圈 */
+.nca-planning-option .nca-planning-radio {
+    flex-shrink: 0;
+    position: relative;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--nca-border-hover);
+    box-sizing: border-box;
+    transition: border-color var(--nca-transition-fast, 150ms ease);
+}
+
+.nca-planning-option .nca-planning-radio::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--nca-accent, #5b9fff);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform var(--nca-transition-fast, 150ms cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* 选中态 */
+.nca-planning-option input[type="radio"]:checked + .nca-planning-radio {
+    border-color: var(--nca-accent, #5b9fff);
+}
+
+.nca-planning-option input[type="radio"]:checked + .nca-planning-radio::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.nca-planning-option input[type="radio"]:focus-visible + .nca-planning-radio {
+    box-shadow: 0 0 0 2px var(--nca-accent-glow);
+}
+
+/* ─── 按钮区域 ─────────────────────────────────────────────── */
+.nca-planning-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.nca-planning-btn-confirm,
+.nca-planning-btn-skip {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--nca-transition-fast, 150ms ease);
+}
+
+.nca-planning-btn-confirm {
+    background: var(--nca-accent, #5b9fff);
+    border: 1px solid var(--nca-accent, #5b9fff);
+    color: var(--nca-bg-primary);
+}
+
+.nca-planning-btn-confirm:hover {
+    filter: brightness(1.15);
+}
+
+.nca-planning-btn-confirm:disabled {
+    background: var(--nca-bg-tertiary);
+    border-color: var(--nca-border-hover);
+    color: var(--nca-fg-muted);
+    cursor: not-allowed;
+    filter: none;
+}
+
+.nca-planning-btn-skip {
+    background: transparent;
+    border: 1px solid var(--nca-accent, #5b9fff);
+    color: var(--nca-accent, #5b9fff);
+}
+
+.nca-planning-btn-skip:hover {
+    background: var(--nca-accent-dim);
+}
+
+/* ─── 等待确认提示 ─────────────────────────────────────────── */
+.nca-planning-timer {
+    margin-top: 14px;
+}
+
+.nca-planning-timer-text {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--nca-fg-dim);
+}
+
+/* ─── 规划中动画（脉冲指示器）─────────────────────────────── */
+.nca-planning-loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--nca-fg-dim);
+}
+
+.nca-planning-loading .nca-planning-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nca-planning-loading .nca-planning-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--nca-accent, #5b9fff);
+    animation: nca-planning-dot-pulse 1.4s infinite ease-in-out;
+}
+
+.nca-planning-loading .nca-planning-dots span:nth-child(1) { animation-delay: 0s; }
+.nca-planning-loading .nca-planning-dots span:nth-child(2) { animation-delay: 0.2s; }
+.nca-planning-loading .nca-planning-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── 规划摘要（无 questions 时的可折叠摘要）────────────────── */
+.nca-planning-summary {
+    background: var(--nca-bg-secondary);
+    border: 1px solid var(--nca-border);
+    border-radius: 8px;
+    border-left: 3px solid var(--nca-accent, #5b9fff);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    animation: nca-planning-enter var(--nca-transition-slow, 400ms cubic-bezier(0.16, 1, 0.3, 1)) ease both;
+}
+
+.nca-planning-summary > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--nca-fg);
+    list-style: none;
+    user-select: none;
+}
+
+.nca-planning-summary > summary::-webkit-details-marker {
+    display: none;
+}
+
+.nca-planning-summary > summary::after {
+    content: '▸';
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--nca-fg-dim);
+    transition: transform 200ms ease;
+}
+
+.nca-planning-summary[open] > summary::after {
+    transform: rotate(90deg);
+}
+
+.nca-planning-summary-icon {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.nca-planning-summary-steps {
+    list-style: none;
+    counter-reset: nca-summary-step;
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+.nca-planning-summary-steps li {
+    counter-increment: nca-summary-step;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--nca-fg-dim);
+}
+
+.nca-planning-summary-steps li:last-child { margin-bottom: 0; }
+
+.nca-planning-summary-steps li::before {
+    content: counter(nca-summary-step);
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--nca-accent);
+    color: var(--nca-bg-primary);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.nca-planning-summary-risks {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-left: 2px solid var(--nca-warning);
+    border-radius: 0 4px 4px 0;
+    background: var(--nca-warning-bg);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--nca-warning);
+}
+
+/* ─── 响应式（移动端）───────────────────────────────────────── */
+@media (max-width: 600px) {
+    .nca-planning-panel {
+        padding: 12px 14px;
+    }
+
+    .nca-planning-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nca-planning-btn-confirm,
+    .nca-planning-btn-skip {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ─── ask_user 提问面板（模型停下等待用户回答）────────────────────── */
+.nca-ask-user-panel {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--nca-border);
+    border-radius: 10px;
+    background: var(--nca-bg-secondary);
+}
+
+.nca-ask-user-question {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--nca-fg);
+}
+
+.nca-ask-user-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.nca-ask-user-option-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--nca-accent, #5b9fff);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--nca-accent, #5b9fff);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nca-ask-user-option-btn:hover {
+    background: var(--nca-accent, #5b9fff);
+    color: var(--nca-bg-primary);
+}
+
+.nca-ask-user-option-btn:disabled {
+    border-color: var(--nca-border-hover);
+    color: var(--nca-fg-muted);
+    cursor: not-allowed;
+    background: transparent;
+}
+
+.nca-ask-user-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--nca-fg-dim);
+}
+
+
+/* ─── 规划增强：方案对比 / 完成标准 / 非目标 ─────────────────── */
+.nca-planning-section-title {
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--nca-fg);
+}
+
+.nca-planning-alternatives,
+.nca-planning-acceptance,
+.nca-planning-outofscope {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--nca-fg-dim);
+}
+
+.nca-planning-alternative,
+.nca-planning-outofscope-item {
+    margin: 2px 0;
+}
+
+.nca-planning-acceptance-list {
+    margin: 4px 0 0;
+    padding-left: 16px;
+}
+
+.nca-planning-acceptance-list li {
+    margin: 2px 0;
+}
+
+.nca-planning-summary-alternatives,
+.nca-planning-summary-acceptance,
+.nca-planning-summary-outofscope {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--nca-fg-dim);
+}

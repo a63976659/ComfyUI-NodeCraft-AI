@@ -1,0 +1,271 @@
+/* ═══════════════════════════════════════════════════════════════
+   NodeCraft AI — 品牌栏与头部
+   顶部品牌栏 .nca-header（含网格底纹、发光线、Logo、品牌文字）
+   头部图标按钮 .nca-icon-btn
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── 顶部品牌栏 ──────────────────────────────────────────── */
+.nca-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--nca-space-md);
+    height: 52px;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--nca-border);
+    gap: var(--nca-space-sm);
+    flex-shrink: 0;
+    background: var(--nca-bg-secondary);
+    overflow: hidden;
+}
+
+/* 网格线纹理背景 */
+.nca-header::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    background-image:
+        linear-gradient(var(--nca-hover-overlay) 1px, transparent 1px),
+        linear-gradient(90deg, var(--nca-hover-overlay) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: nca-grid-drift 20s linear infinite;
+    pointer-events: none;
+}
+
+/* 底部发光线 */
+.nca-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--nca-accent-dim), var(--nca-accent), var(--nca-accent-dim), transparent);
+    opacity: 0.6;
+}
+
+.nca-header-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--nca-space-sm);
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: var(--nca-z-base);
+    cursor: pointer;
+    transition: opacity var(--nca-transition-fast);
+}
+
+.nca-header-brand:hover {
+    opacity: 0.8;
+}
+
+.nca-header-brand:hover .nca-brand-text {
+    color: var(--nca-accent);
+}
+
+.nca-logo {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nca-logo svg {
+    width: 18px;
+    height: 18px;
+    filter: drop-shadow(0 0 var(--nca-space-xs) var(--nca-accent-glow));
+}
+
+.nca-logo svg path {
+    stroke: var(--nca-accent);
+    stroke-width: 1.5;
+    fill: none;
+    animation: nca-glow-pulse 3s ease-in-out infinite;
+}
+
+.nca-brand-text {
+    font-family: var(--nca-font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--nca-fg);
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.nca-header-actions {
+    display: flex;
+    gap: var(--nca-space-xs);
+    flex-shrink: 0;
+    position: relative;
+    z-index: var(--nca-z-base);
+}
+
+/* ─── 语言切换按钮（品牌名右侧低调小按钮） ───────── */
+.nca-lang-btn {
+    background: transparent;
+    border: 1px solid var(--nca-border);
+    border-radius: var(--nca-radius-sm, 4px);
+    color: var(--nca-fg-dim);
+    font-family: var(--nca-font-mono);
+    font-size: 11px;
+    line-height: 1;
+    padding: 4px 8px;
+    min-height: 24px;
+    cursor: pointer;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    transition: all var(--nca-transition-fast);
+    margin-left: 4px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: var(--nca-z-base);
+}
+
+.nca-lang-btn:hover {
+    color: var(--nca-accent);
+    border-color: var(--nca-accent);
+}
+
+.nca-lang-btn:active {
+    transform: scale(0.95);
+}
+
+.nca-theme-light .nca-lang-btn {
+    background: var(--nca-accent-dim);
+    border-color: transparent;
+    color: var(--nca-accent);
+}
+
+.nca-theme-light .nca-lang-btn:hover {
+    background: var(--nca-active-bg);
+    border-color: var(--nca-accent);
+}
+
+/* ─── 图标按钮 ─────────────────────────────────────────────── */
+.nca-icon-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--nca-fg-dim);
+    border-radius: var(--nca-radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all var(--nca-transition-fast);
+    position: relative;
+}
+
+.nca-icon-btn:hover {
+    background: var(--nca-btn-secondary-bg);
+    border-color: var(--nca-border-hover);
+    color: var(--nca-fg);
+}
+
+.nca-icon-btn:active {
+    transform: scale(0.9);
+}
+
+.nca-icon-btn svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+.nca-icon-btn.settings-btn:hover {
+    animation: nca-spin 0.8s ease;
+}
+
+.nca-icon-btn.new-session-btn:hover {
+    color: var(--nca-accent);
+    box-shadow: 0 0 var(--nca-space-md) var(--nca-accent-dim);
+    animation: nca-glow-pulse 1.5s ease-in-out infinite;
+}
+
+/* ─── 主题切换按钮：日月交替动画 ─────────────────────────
+   天体弧线交换参考 Jhey Tompkins 的 sun/moon theme toggle 模式：
+   出场天体沿弧线落下、入场天体从另一侧弧线升起。
+   按钮本体不位移（仅内部天体子元素移动），符合 hover 防闪烁规范；
+   天体位置由 JS（rAF）驱动，此处只提供舞台与配色。 */
+.nca-icon-btn.theme-btn {
+    overflow: hidden;
+}
+
+.nca-theme-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.nca-celestial {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 14px;
+    line-height: 1;
+    will-change: transform, opacity;
+    pointer-events: none;
+}
+
+.nca-celestial svg {
+    display: block;
+}
+
+.nca-celestial.nca-sun {
+    color: #fbbf24;
+    text-shadow: 0 0 6px rgba(251, 191, 36, 0.55);
+}
+
+.nca-celestial.nca-moon {
+    color: #a5b4fc;
+    text-shadow: 0 0 6px rgba(165, 180, 252, 0.45);
+}
+
+/* 浅色主题：太阳加深避免在白底上发白，月亮转品牌蓝紫 */
+.nca-theme-light .nca-celestial.nca-sun {
+    color: #f59e0b;
+    text-shadow: 0 0 6px rgba(245, 158, 11, 0.4);
+}
+
+.nca-theme-light .nca-celestial.nca-moon {
+    color: #6366f1;
+    text-shadow: 0 0 6px rgba(99, 102, 241, 0.35);
+}
+
+/* ─── 浅色主题适配 ────────────────────────────────────────────
+   品牌栏背景已通过 var(--nca-bg-secondary) 自动随主题切换，
+   此处仅修正在浅色背景上视觉过暗/过冷的装饰元素：
+   1) 网格底纹颜色由青色低透改为蓝紫色低透，与浅色主题强调色一致
+   2) 底部发光线维持，但降低 opacity 以避免在浅背景上过于突兀
+   3) 品牌文字保持高对比近黑色（var(--nca-fg) 已自动切换） */
+.nca-theme-light .nca-header::after {
+    opacity: 0.4;
+}
+
+.nca-theme-light .nca-logo svg {
+    filter: drop-shadow(0 0 var(--nca-space-xs) var(--nca-accent-glow));
+}
+
+/* 浅色模式下默认图标颜色为中灰，调为浅蓝背景 + 品牌蓝图标，保证与整体浅蓝主调一致 */
+.nca-theme-light .nca-icon-btn {
+    background: var(--nca-accent-dim);
+    color: var(--nca-accent);
+    border-color: transparent;
+}
+
+.nca-theme-light .nca-icon-btn:hover {
+    background: var(--nca-active-bg);
+    border-color: var(--nca-accent);
+    color: var(--nca-accent);
+}
+
+.nca-theme-light .nca-icon-btn.new-session-btn:hover {
+    color: var(--nca-accent);
+    box-shadow: 0 0 var(--nca-space-md) var(--nca-accent-glow);
+}

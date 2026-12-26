@@ -1,0 +1,30 @@
+# ─── NodeCraft AI 忽略清单 ───────────────────────────────
+# 运行时数据（会话、审计日志、密钥、本地模型环境等）
+数据/
+
+# 运行日志
+logs/
+
+# 工具缓存
+.ruff_cache/
+__pycache__/
+*.py[cod]
+
+# SQLite 临时文件
+*.db-shm
+*.db-wal
+
+# 一次性调查/分析脚本（排障时临时写的日志统计、阈值试算等，不属于项目代码）
+_tmp_*
+
+# Windows 保留设备名（Git Bash 会显示为 0 字节伪文件，并非真实文件）
+/nul
+
+# 本地 AI 工具（Qoder/better-harness 等）生成的报告与运行产物
+.qoder/
+
+# 本地保留、不入库的测试 / 文档 / 开发配置
+测试/
+技术文档/
+.github/
+pyproject.toml
