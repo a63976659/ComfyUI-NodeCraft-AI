@@ -16,7 +16,7 @@
     文件路由.py       /files 文件读写、目录浏览、文件树
     设置与模型路由.py  /settings 配置读写、/local-models 本地模型管理
     审计与文档路由.py  审计日志查询、性能指标、API 文档
-    市场与打包路由.py  模板市场、模型市场
+    市场与模板路由.py  模板市场、模型市场
     GitHub路由.py     GitHub 仓库同步
     WebSocket路由.py  实时双向通信（代码补全等）
     路由公共.py（本文件）  全局单例 & 工具函数
@@ -40,7 +40,7 @@
         ├── 文件路由.py       → 路由公共.py (单例: _rate_limiter)
         ├── 设置与模型路由.py  → 路由公共.py (单例: local_model_client)
         ├── 审计与文档路由.py → 路由公共.py (_分页参数, _分页响应)
-        ├── 市场与打包路由.py  → 路由公共.py (_success_response)
+        ├── 市场与模板路由.py  → 路由公共.py (_success_response)
         ├── GitHub路由.py     → 路由公共.py (_error_response)
         └── WebSocket路由.py  → 路由公共.py (服务容器)
 """

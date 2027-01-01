@@ -21,7 +21,7 @@ from .路由公共 import (
     服务器内部错误,
 )
 
-logger = 获取日志器("市场与打包路由")
+logger = 获取日志器("市场与模板路由")
 
 
 # ─── 单例实例 ────────────────────────────────────────────
@@ -187,7 +187,7 @@ async def create_from_template(request):
         return web.json_response({"success": False, "error": 服务器内部错误}, status=500)
 
 
-def register_市场与打包路由(routes):
+def register_市场与模板路由(routes):
     """注册市场与模板相关端点"""
     # 模型市场
     routes.get('/ai-coder/model-market/search')(model_market_search)

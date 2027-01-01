@@ -12,7 +12,7 @@ NodeCraft AI is a full-stack AI coding platform deeply integrated into the Comfy
 
 When you use general-purpose AI such as Claude or Codex to write ComfyUI plugins, every output is different and may not even run — because the underlying model predicts by probability, has no standard answer, and therefore produces unstable results.
 
-NodeCraft AI takes a different approach: for ComfyUI plugin development we provide a **dedicated knowledge base** and **code examples**, turning fixed patterns such as node registration, input/output definitions, and packaging structure into standardized references. The AI stops improvising and follows the right template — **write once and it works, without endless bug fixing**.
+NodeCraft AI takes a different approach: for ComfyUI plugin development we provide a **dedicated knowledge base** and **code examples**, turning fixed patterns such as node registration, input/output definitions, and project structure into standardized references. The AI stops improvising and follows the right template — **write once and it works, without endless bug fixing**.
 
 ---
 
@@ -29,7 +29,7 @@ NodeCraft AI takes a different approach: for ComfyUI plugin development we provi
 | 🖱️ | **Web page control** | Read, click, and type on the open ComfyUI page, read/write the current workflow, screenshot the node canvas, read page errors |
 | 🎨 | **Two themes** | Neo-Noir dark + elegant light, responsive on mobile |
 | 📂 | **Multi-session management** | Independent history, editable titles, file/image attachment uploads |
-| 🐙 | **GitHub sync** | One-click backup of plugin projects to GitHub; uploads resume after interruption |
+| 🐙 | **Auto-publish to GitHub** | One-click publish of plugin projects to GitHub: same-name repositories update automatically or are created if missing; uploads resume after interruption |
 | 🛠️ | **Developer tools** | REST + WebSocket with performance monitoring |
 
 ---
@@ -167,7 +167,7 @@ NodeCraft AI uses a clean four-layer architecture:
 
 | Date | Version | What changed |
 |------|---------|--------------|
-| 2027-01-01 | v0.19.2 | Security and polish: other websites can no longer use your browser to read plugin settings and keys, and plugin paths can no longer escape their folder; removed "Package plugin" and replaced it with "Upload & publish"; the input box saves drafts automatically, long chats can jump back to the bottom in one click, sessions show placeholders while loading, and pop-ups close with Esc; the visualization graph has clearer labels, fits the whole graph on open, and keeps the legend and help tips collapsed by default; removed the Monitor tab from Settings, the login page can be skipped, and the project check no longer falsely flags newer plugins; knowledge base adds the "Node inline editor frontend design methodology" solution |
+| 2027-01-01 | v0.19.2 | Security and polish: other websites can no longer use your browser to read plugin settings and keys, and plugin paths can no longer escape their folder; removed "Package plugin" — plugin projects now publish straight to GitHub; the input box saves drafts automatically, long chats can jump back to the bottom in one click, sessions show placeholders while loading, and pop-ups close with Esc; the visualization graph has clearer labels, fits the whole graph on open, and keeps the legend and help tips collapsed by default; removed the Monitor tab from Settings, the login page can be skipped, and the project check no longer falsely flags newer plugins; knowledge base adds the "Node inline editor frontend design methodology" solution |
 | 2026-12-31 | v0.19.1 | Memory management simplified: Settings keeps only one "Global requirements" box (shared by all plugins, one line each), and project rules go into the plugin folder's AGENTS.md; click "记" on a chat message to save it as a global requirement or a project rule; the old plugin memory, pitfall management panel, memory feedback, and import/export were removed, and old data migrates automatically |
 | 2026-12-31 | v0.19.0 | Added web page control: the AI can read, click, and type on the open ComfyUI page, read and write the current workflow, screenshot the node canvas, and read page errors; running page scripts is off by default and can be enabled in Settings |
 | 2026-12-28 | v0.18.16 | The knowledge base now loads only the snippets relevant to the current task and request from a manifest (资料目录.json), combining shared rules, task guides, and topic docs in layers, so the AI finds references more accurately and uses less context |

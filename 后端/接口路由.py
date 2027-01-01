@@ -12,7 +12,7 @@
 - 插件浏览路由.py        create-folder / browse / plugins / visualization
 - 代码审查路由.py        code-review / benchmark
 - GitHub路由.py          GitHub 同步
-- 市场与打包路由.py      package / model-market / templates
+- 市场与模板路由.py      model-market / templates
 - WebSocket路由.py       /ai-coder/ws
 """
 
@@ -27,7 +27,7 @@ from .网页操控路由 import register_网页操控路由
 from .审计与文档路由 import register_审计与文档路由
 from .会话路由 import register_会话路由
 from .代码审查路由 import register_代码审查路由
-from .市场与打包路由 import register_市场与打包路由
+from .市场与模板路由 import register_市场与模板路由
 from .插件浏览路由 import register_插件浏览路由
 from .文件路由 import register_文件路由
 from .日志配置 import 获取日志器
@@ -110,7 +110,7 @@ register_文件路由(routes)
 register_插件浏览路由(routes)
 register_代码审查路由(routes)
 register_GitHub路由(routes)
-register_市场与打包路由(routes)
+register_市场与模板路由(routes)
 register_WebSocket路由(routes)
 register_网页操控路由(routes)
 
